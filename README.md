@@ -26,8 +26,9 @@ the common measurements, and provides handlers that turn the resulting datafiles
   (coercive voltage and dielectric constant from CV, polarization from IV) with
   procedure-specific handlers.
 
-Data processing needs nothing but the base install and works on any platform. Measurements
-require Windows, Keysight IO Libraries Suite and the `measurements` extra.
+Data processing with `Dataset` requires the `measurements` extra and can be done without a
+connected instrument. Measurements require Windows, Keysight IO Libraries Suite and the
+`measurements` extra.
 
 ## Installation
 
@@ -38,19 +39,19 @@ and fetches Python 3.12 on its own.
 **Measurements and GUI** (on the PC connected to the probe station):
 
 ```bash
-uv venv
+uv venv --python 3.12
 uv pip install --no-sources "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
-uv run --no-sources probe-station
+uv run --no-project probe-station
 ```
 
 **Data processing** (in the project where you analyze the results):
 
 ```bash
-uv add "probe-station @ git+https://github.com/mipt-srf/probe-station.git"
+uv add "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
 ```
 
-Other scenarios — a clone of the repository, an existing project, installing without `uv` —
-are covered on the [Installation](https://probe-station.readthedocs.io/en/latest/getting-started/installation.html)
+Other scenarios — a clone of the repository or an existing project — are covered on the
+[Installation](https://probe-station.readthedocs.io/en/latest/getting-started/installation.html)
 page.
 
 ## Quick start

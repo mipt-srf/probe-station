@@ -19,7 +19,7 @@ The project uses `uv <https://docs.astral.sh/uv/>`__ for dependency management, 
 
 Dependencies are split into optional extras, so that you install only what you need:
 
-* ``measurements`` - packages that are needed to talk to the instrument (`keysight-b1530a <https://github.com/ilev-sergey/keysight-b1530a>`__, `waveform-generator <https://github.com/ilev-sergey/waveform-generator>`__). Required for everything that runs a measurement, including the GUI, but not for data processing.
+* ``measurements`` - packages that are needed to talk to the instrument (`keysight-b1530a <https://github.com/ilev-sergey/keysight-b1530a>`__, `waveform-generator <https://github.com/ilev-sergey/waveform-generator>`__). Required for everything that runs a measurement, including the GUI, and for data processing with ``Dataset``.
 * ``tests`` - `pytest <https://docs.pytest.org/>`__ and coverage plugins, see `Running tests`_.
 * ``docs`` - Sphinx and its extensions, see `Building documentation`_.
 
@@ -55,9 +55,9 @@ If you don't need it, and want the dependencies to be installed from the sources
 
 .. code-block:: console
 
-    uv sync --no-sources
+    uv sync --no-sources --extra measurements --extra tests
 
-.. note:: The same flag is needed for ``uv run``, since it syncs the environment before running the command. Alternatively, use ``uv run --no-sync`` if the environment is already prepared.
+.. note:: The same flags are needed for ``uv run``, since it syncs the environment before running the command. Alternatively, use ``uv run --no-sync`` if the environment is already prepared.
 
 Code style
 ==========
@@ -123,13 +123,13 @@ The documentation is built with `Sphinx <https://www.sphinx-doc.org/>`__ from :f
 
 .. code-block:: console
 
-    uv run --extra docs sphinx-autobuild docs/source docs/build
+    uv run --extra docs --extra measurements sphinx-autobuild docs/source docs/build
 
 A one-off build is done with ``sphinx-build``:
 
 .. code-block:: console
 
-    uv run --extra docs sphinx-build docs/source docs/build/html
+    uv run --extra docs --extra measurements sphinx-build docs/source docs/build/html
 
 .. note:: API pages are generated from the docstrings in :file:`src` folder, and some pages execute code at build time (see `Executed code`_). Since importing these modules pulls in the measurement dependencies, the build needs the package itself to be installed with ``measurements`` extra, not only the ``docs`` one. This is what Read the Docs does, as declared in :file:`.readthedocs.yaml`.
 

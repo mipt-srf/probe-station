@@ -64,11 +64,11 @@ Most of avaiable measurements can be run using GUI. You can run the main :ref:`l
 
       (.venv) probe-station
 
-  Alternatively, use `uv <https://docs.astral.sh/uv/getting-started/installation/>`_.  for automatic installation on run
+  Alternatively, from a repository clone, use `uv <https://docs.astral.sh/uv/getting-started/installation/>`_ for automatic installation on run.
 
   .. code-block:: console
 
-      uv run --extra measurements probe-station
+      uv run --no-sources --extra measurements probe-station
 
 - Run ``launcher.py`` script located in :file:`src/probe_station/measurements/` folder using explorer, IDE or terminal
 
@@ -95,6 +95,8 @@ When you click any measurement button, the additional measurement-specific GUI w
 
 Data processing
 ===============
+
+Install the ``measurements`` extra to use ``Dataset``. See the :ref:`data processing installation instructions <getting-started/installation:data processing>`.
 
 Data access
 -----------

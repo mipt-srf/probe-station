@@ -14,14 +14,13 @@ Requirements
 ============
 
 * **Python 3.12 or newer.** You don't need to install it yourself: ``uv`` downloads the interpreter declared in :file:`pyproject.toml` when it creates the environment.
-* **Windows PC for measurements.** The WGFMU functionality is based on a compiled library that is shipped only for Windows (see :ref:`keysight-b1530a <learning-package/dependencies:keysight-b1530a>`), and the connection to the instrument is established through Keysight IO Libraries Suite. Data processing has no such restriction and works on any platform.
+* **Windows PC for measurements.** The WGFMU functionality is based on a compiled library that is shipped only for Windows (see :ref:`keysight-b1530a <learning-package/dependencies:keysight-b1530a>`), and the connection to the instrument is established through Keysight IO Libraries Suite.
 * **Keysight IO Libraries Suite for measurements.** It provides both the VISA implementation used to talk to the mainframe and the Connection Expert where the Remote USB interface is configured, see :doc:`Connection <../explanation/connection>` page.
-
-The package itself is split accordingly: the base installation brings only the data processing dependencies (NumPy, pandas, Matplotlib, SciPy), while the instrument drivers are pulled in by the ``measurements`` extra.
+* **``measurements`` extra for measurements and ``Dataset``.** The extra installs the Python dependencies used by measurement procedures. ``Dataset`` imports those procedures to read saved result files.
 
 .. note::
 
-    The package is not published on PyPI, so it's installed from the repository. In every command below, ``probe-station @ git+https://github.com/mipt-srf/probe-station.git`` is the way to spell "the current ``master``"; to pin a particular state, append a reference to it, e.g. ``...probe-station.git@v0.1.0``.
+    The package is not published on PyPI, so it's installed from the repository. The Git URL in the install commands points to the repository's default branch. To pin a particular state, append a reference to it, e.g. ``...probe-station.git@v0.1.0``.
 
 Measurements and GUI
 ====================
@@ -36,9 +35,9 @@ To run the measurements, the ``measurements`` extra is needed on top of the base
 
         .. code-block:: console
 
-            uv venv
+            uv venv --python 3.12
             uv pip install --no-sources "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
-            uv run --no-sources probe-station
+            uv run --no-project probe-station
 
     .. tab-item:: Repository clone
 
@@ -48,8 +47,8 @@ To run the measurements, the ``measurements`` extra is needed on top of the base
 
             git clone https://github.com/mipt-srf/probe-station
             cd probe-station
-            uv sync --no-sources
-            uv run --no-sources probe-station
+            uv sync --no-sources --extra measurements
+            uv run --no-sync probe-station
 
     .. tab-item:: Existing project
 
@@ -58,7 +57,7 @@ To run the measurements, the ``measurements`` extra is needed on top of the base
         .. code-block:: console
 
             uv add "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
-            uv run --no-sources probe-station
+            uv run probe-station
 
 .. note::
 
@@ -69,30 +68,31 @@ The last command in each of the scenarios starts the :ref:`launcher <learning-pa
 Data processing
 ===============
 
-Add the package to the project where you analyze the results:
+Add the package with the ``measurements`` extra to the project where you analyze the results:
 
 .. code-block:: console
 
-    uv add "probe-station @ git+https://github.com/mipt-srf/probe-station.git"
+    uv add "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
 
 If you don't have a ``uv`` project and just want the package in an environment, install it directly:
 
 .. code-block:: console
 
-    uv pip install "probe-station @ git+https://github.com/mipt-srf/probe-station.git"
+    uv venv --python 3.12
+    uv pip install "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
 
-Without the extra, this is enough for everything described in :ref:`Data processing <getting-started/usage:data processing>` section - reading the datafiles, plotting them and extracting characteristics. The measurement dependencies are not installed, so the package stays lightweight and platform-independent.
+This is enough for everything described in :ref:`Data processing <getting-started/usage:data processing>` section - reading the datafiles, plotting them and extracting characteristics. You can do this without a connected instrument.
 
 Checking the installation
 =========================
 
-Data processing is available if the package imports and reports the installed version:
+Check that the installation can import ``Dataset``:
 
 .. code-block:: console
 
-    (.venv) python -c "from importlib.metadata import version; print(version('probe-station'))"
+    (.venv) python -c "from probe_station import Dataset; print(Dataset.__name__)"
 
-.. note:: Presence of ``(.venv)`` indicates that the command must be executed in the virtual environment with the installed package. With ``uv``, prepend ``uv run`` to the command instead of activating the environment.
+.. note:: Presence of ``(.venv)`` indicates that the command must be executed in the virtual environment with the installed package. With ``uv``, you can run the command through ``uv run --no-sync`` in a project or ``uv run --no-project`` in a standalone folder.
 
 Measurements additionally need the instrument to answer. The connection is checked without running anything on it, by connecting and asking the mainframe to identify itself:
 
