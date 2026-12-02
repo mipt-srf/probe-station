@@ -1,7 +1,7 @@
 """Internal module containing the `PQ_PUND` class for handling quasistatic IV data.
 
-The class is designed to be used with the `Dataset` class from
-the `dataset` module to parse, analyze, and visualize data from DC IV
+The class is designed to be used with the :class:`~probe_station.analysis.matlab.dataset.Dataset` class from
+the ``dataset`` module to parse, analyze, and visualize data from DC IV
 experiments.
 """
 
@@ -85,7 +85,7 @@ class PQ_PUND:
         :param cycle: The cycle number for which to retrieve data.
         :param plot: Whether to plot the cycle data.
 
-        :return: `Dataframe` containing the specific cycle data.
+        :return: :class:`~pandas.DataFrame` containing the specific cycle data.
         """
         df_cycle = self.polarization_current_df[cycle * self.steps_per_cycle : (cycle + 1) * self.steps_per_cycle]
         if plot:
@@ -106,7 +106,7 @@ class PQ_PUND:
             current should be extracted.
         :param plot: Flag to indicate whether to plot the data.
 
-        :return: `DataFrame` containing data for specified half-cycle.
+        :return: :class:`~pandas.DataFrame` containing data for specified half-cycle.
         """
         if self.first_bias > self.second_bias:  # consider direction of bias change
             positive = not positive

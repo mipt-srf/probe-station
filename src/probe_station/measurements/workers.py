@@ -53,9 +53,9 @@ logger.addHandler(logging.NullHandler())
 
 
 class EndTimeWorker(Worker):
-    """:class:`Worker` that patches ``end_time`` into the CSV header in place.
+    """:class:`~pymeasure.experiment.workers.Worker` that patches ``end_time`` into the CSV header in place.
 
-    Lets ``end_time`` (set in :meth:`BaseProcedure.shutdown`) land in
+    Lets ``end_time`` (set in ``BaseProcedure.shutdown``) land in
     the CSV header alongside ``start_time``, without leaving behind a
     duplicate metadata block.
     """

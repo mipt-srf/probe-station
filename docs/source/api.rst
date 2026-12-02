@@ -1,220 +1,70 @@
-API
----
+#############
+API reference
+#############
 
-.. automodule:: probe_station
+B1500
+-----
 
-_____
+.. autoclass:: probe_station.measurements.b1500.B1500
+   :members:
+   :show-inheritance:
 
-Data parsing (legacy)
-=====================
+.. autoclass:: probe_station.measurements.rsu.RSU
+   :members:
+   :show-inheritance:
 
-`probe_station.analysis.matlab.dataset`
----------------------------------------
+.. autoclass:: probe_station.measurements.rsu.RSUOutputMode
 
-.. automodule:: probe_station.analysis.matlab.dataset
-    :members:
-    :undoc-members:
-    :private-members:
+.. autofunction:: probe_station.measurements.b1500_helpers.connect_instrument
 
-_____
+.. autofunction:: probe_station.measurements.launcher.main
 
-`probe_station.analysis.matlab.pq_pund`
----------------------------------------
+.. autofunction:: probe_station.logging_setup.setup_file_logging
 
-.. automodule:: probe_station.analysis.matlab.pq_pund
-    :members:
-    :undoc-members:
-    :private-members:
+.. autoclass:: probe_station.measurements.pymeasure_base.BaseProcedure
 
-_____
+.. autoclass:: probe_station.measurements.workers.EndTimeWorker
 
-`probe_station.analysis.matlab.dc_iv`
--------------------------------------
-
-.. automodule:: probe_station.analysis.matlab.dc_iv
-    :members:
-    :undoc-members:
-    :private-members:
-
-_____
-
-`probe_station.analysis.matlab.cv`
-----------------------------------
-
-.. automodule:: probe_station.analysis.matlab.cv
-    :members:
-    :undoc-members:
-    :private-members:
-
-_____
-
-`probe_station.analysis.matlab.pund_double`
--------------------------------------------
-
-.. automodule:: probe_station.analysis.matlab.pund_double
-    :members:
-    :undoc-members:
-    :private-members:
-
-_____
-
-Analysis
-========
-
-`probe_station.analysis.common`
--------------------------------
-
-.. automodule:: probe_station.analysis.common
-    :members:
-
-_____
-
-`probe_station.analysis.dataset`
---------------------------------
-
-.. automodule:: probe_station.analysis.dataset
-    :members:
-    :undoc-members:
-
-_____
-
-`probe_station.analysis.ultimate_processing`
---------------------------------------------
-
-.. automodule:: probe_station.analysis.ultimate_processing
-    :members:
-    :undoc-members:
-
-_____
-
-Analysis handlers
-=================
-
-`probe_station.analysis.handlers.base`
---------------------------------------
-
-.. automodule:: probe_station.analysis.handlers.base
-    :members:
-    :undoc-members:
-
-_____
-
-`probe_station.analysis.handlers.cv`
-------------------------------------
+.. autoclass:: probe_station.analysis.dataset.Dataset
 
 .. automodule:: probe_station.analysis.handlers.cv
-    :members:
-    :undoc-members:
+   :undoc-members:
+   :members:
 
-_____
-
-`probe_station.analysis.handlers.iv`
-------------------------------------
+.. automodule:: probe_station.analysis.handlers.fet_ids_vds
+   :undoc-members:
+   :members:
 
 .. automodule:: probe_station.analysis.handlers.iv
-    :members:
-    :undoc-members:
+   :undoc-members:
+   :members:
 
-_____
+.. autoclass:: probe_station.analysis.matlab.dataset.Dataset
 
-Utilities
-=========
+.. automodule:: probe_station.analysis.matlab.dc_iv
+   :undoc-members:
+   :members:
 
-`probe_station.common`
-----------------------
+.. automodule:: probe_station.analysis.matlab.cv
+   :members:
 
-.. automodule:: probe_station.common
-    :members:
+.. automodule:: probe_station.analysis.matlab.pq_pund
+   :undoc-members:
+   :members:
 
-_____
+.. automodule:: probe_station.analysis.matlab.pund_double
+   :members:
 
-`probe_station.utilities`
--------------------------
+.. autofunction:: probe_station.experiments.common.run
 
-.. automodule:: probe_station.utilities
-    :members:
+.. automodule:: probe_station.measurements
+   :undoc-members:
+   :members:
 
-_____
+.. automodule:: probe_station.analysis
+   :undoc-members:
+   :members:
 
-Measurements
-============
-
-`probe_station.measurements.pymeasure_base`
---------------------------------------------
-
-.. automodule:: probe_station.measurements.pymeasure_base
-    :members:
-    :undoc-members:
-
-_____
-
-`probe_station.measurements.b1500_helpers`
--------------------------------------------
-
-.. automodule:: probe_station.measurements.b1500_helpers
-    :members:
-    :undoc-members:
-
-_____
-
-`probe_station.measurements.rsu`
----------------------------------
-
-.. automodule:: probe_station.measurements.rsu
-    :members:
-    :undoc-members:
-
-_____
-
-`probe_station.measurements.dc_procedure`
-------------------------------------------
-
-.. automodule:: probe_station.measurements.dc_procedure
-    :members:
-    :undoc-members:
-
-_____
-
-`probe_station.measurements.FET_current_measurement`
------------------------------------------------------
-
-.. automodule:: probe_station.measurements.FET_current_measurement
-    :members:
-    :undoc-members:
-
-_____
-
-Voltage sweep procedures
-=========================
-
-`probe_station.measurements.cmu.cv_sweep`
------------------------------------------
-
-.. automodule:: probe_station.measurements.cmu.cv_sweep
-    :members:
-    :undoc-members:
-
-_____
-
-Cycling procedures
-==================
-
-`probe_station.measurements.spgu.cycling`
------------------------------------------
-
-.. automodule:: probe_station.measurements.spgu.cycling
-    :members:
-    :undoc-members:
-
-_____
-
-Experiments
-===========
-
-`probe_station.experiments.ultimate`
-------------------------------------
-
-.. automodule:: probe_station.experiments.ultimate
-    :members:
-    :undoc-members:
-
+.. automodule:: probe_station.experiments
+   :undoc-members:
+   :members:

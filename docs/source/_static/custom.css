@@ -1,0 +1,88 @@
+/* Source trees emitted by the `filetree` directive (docs/source/_ext).
+ *
+ * The directive emits a line_block rather than a literal_block, because
+ * Sphinx's HTML writer hands literal blocks to Pygments and drops their
+ * children -- which would take the file links with them. So the code-block
+ * look has to be restated here. */
+
+.filetree {
+    background-color: var(--color-code-background);
+    color: var(--color-code-foreground);
+    font-family: var(--font-stack--monospace);
+    font-size: var(--font-size--small);
+    line-height: 1.5;
+    padding: 0.75em 1em;
+    border-radius: 0.2rem;
+    overflow-x: auto;
+    margin: 1em 0;
+}
+
+.filetree .line {
+    /* The box-drawing prefixes are indented with plain spaces; without this
+     * the browser collapses them and the tree loses its shape. */
+    white-space: pre;
+}
+
+.filetree a {
+    text-decoration: none;
+}
+
+.filetree a:hover {
+    text-decoration: underline;
+}
+
+/* Theme-aware overrides for jupyter-sphinx cells.
+ *
+ * The stock jupyter-sphinx.css hardcodes light colors (white container,
+ * #f7f7f7 input cells, white output background), which clash with furo's
+ * dark theme. Restating them in furo CSS variables makes the cells follow
+ * the light/dark toggle automatically.
+ */
+
+div.jupyter_container {
+    background-color: var(--color-background-primary);
+    border: 1px solid var(--color-background-border);
+    box-shadow: none;
+}
+
+.jupyter_container div.code_cell,
+.jupyter_container div.code_cell pre,
+div.jupyter_container div.highlight {
+    background-color: var(--color-code-background);
+    color: var(--color-code-foreground);
+    border-color: var(--color-background-border);
+}
+
+.jupyter_container div.output pre,
+.jupyter_container .output .highlight {
+    background-color: var(--color-background-primary);
+    color: var(--color-foreground-primary);
+}
+
+.jupyter_container .stderr {
+    /* translucent red reads on both light and dark backgrounds */
+    background-color: rgba(244, 67, 54, 0.15);
+}
+
+/* Pandas DataFrame repr: unstyled <table class="dataframe"> otherwise
+ * falls back to browser defaults, which look broken on dark backgrounds. */
+.jupyter_container .output table.dataframe {
+    border-collapse: collapse;
+    color: var(--color-foreground-primary);
+    margin: 0.5em 0;
+}
+
+.jupyter_container .output table.dataframe th,
+.jupyter_container .output table.dataframe td {
+    border: 1px solid var(--color-background-border);
+    padding: 0.25em 0.6em;
+    text-align: right;
+}
+
+.jupyter_container .output table.dataframe thead th {
+    background-color: var(--color-background-secondary);
+}
+
+.jupyter_container .output table.dataframe tbody tr:nth-child(even) {
+    background-color: var(--color-background-secondary);
+}

@@ -3,8 +3,9 @@ import pathlib
 import sys
 from importlib.metadata import version as _version
 
-path = pathlib.Path(__file__).parents[2] / "src"
-sys.path.insert(0, path.resolve().as_posix())
+_root = pathlib.Path(__file__).parents[2]
+sys.path.insert(0, (_root / "src").resolve().as_posix())
+sys.path.insert(0, (pathlib.Path(__file__).parent / "_ext").resolve().as_posix())
 
 project = "Probe Station"
 author = "Sergey Ilyev"
@@ -24,15 +25,25 @@ extensions = [
     "sphinx_autodoc_typehints",  #  move typehints to descriptions
     "sphinx_design",  # add tab elements
     "sphinx_codeautolink",  # add intersphinx links in code blocks
+    "sphinx.ext.autosectionlabel",  # add automatic labels for sections to use in :ref:
+    "jupyter_sphinx",  # add executed inline code cells
+    "api_docs",  # local extension: API markup and public type references
+    "filetree",  # local extension: source tree rendered from the filesystem
     # "nbsphinx",
 ]
 
+filetree_root = str(_root)
+filetree_base_url = "https://github.com/mipt-srf/probe-station"
+filetree_ref = "master"
+
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),
-    "numpy": ("http://docs.scipy.org/doc/numpy/", None),
-    "scipy": ("http://docs.scipy.org/doc/scipy/reference/", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "scipy": ("https://docs.scipy.org/doc/scipy/", None),
     "matplotlib": ("https://matplotlib.org/stable/", None),
-    "pandas": ("http://pandas.pydata.org/pandas-docs/stable/", None),
+    "pandas": ("https://pandas.pydata.org/docs/", None),
+    "pymeasure": ("https://pymeasure.readthedocs.io/en/latest/", None),
+    "pyvisa": ("https://pyvisa.readthedocs.io/en/stable/", None),
 }
 
 copybutton_exclude = ".linenos, .gp"  # to exclude prompts ($, >>>, etc.) from copied code
@@ -41,7 +52,15 @@ copybutton_prompt_text = " "  # to remove space in (.venv) $
 typehints_use_rtype = False
 typehints_defaults = "comma"
 
+autosectionlabel_prefix_document = True
+
+jupyter_execute_kwargs = {
+    "cwd": str(pathlib.Path(__file__).parent),  # kernel cwd = docs/source
+}
+
 templates_path = ["_templates"]
+html_static_path = ["_static"]
+html_css_files = ["custom.css"]  # theme-aware restyling of jupyter-sphinx cells
 exclude_patterns = []
 
 default_role = "any"

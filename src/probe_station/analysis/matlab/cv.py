@@ -1,6 +1,6 @@
 """Internal module containing the `CV` class for handling capacitance-voltage (CV) data.
 
-The class is designed to be used with the `Dataset` class from the `dataset` module to
+The class is designed to be used with the :class:`~probe_station.analysis.matlab.dataset.Dataset` class from the ``dataset`` module to
 parse, analyze, and visualize data from CV experiments.
 """
 
