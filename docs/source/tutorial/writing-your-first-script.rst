@@ -131,7 +131,7 @@ Here is a full version if you want to see the whole script at once. We will go t
     :language: python
     :lines: 61
 
-  Alternatively, you can use :meth:`check_idle <probe_station.measurements.b1500.B1500.check_idle>` method to wait for the measurement to finish before reading the data.
+  Alternatively, you can use :meth:`check_idle <pymeasure.instruments.agilent.agilentB1500.AgilentB1500.check_idle>` method to wait for the measurement to finish before reading the data.
 
   .. code-block:: python
 
@@ -139,7 +139,7 @@ Here is a full version if you want to see the whole script at once. We will go t
     b1500.check_idle()
     b1500.force_gnd()
 
-    b1500.read_data()
+    b1500.read_data(number_of_points=2 * steps)
 
   .. TODO: Проверь, что так работает
 
@@ -184,3 +184,5 @@ After that, additional columns will be present in the data, corresponding to the
 .. seealso::
 
     `fet_ids_vds_runner.py <https://github.com/mipt-srf/probe-station/blob/master/src/probe_station/measurements/smu/fet_ids_vds_runner.py>`__ as an example of measuring current from multiple channels in parallel
+
+Continue to :doc:`wrapping-into-procedure` to save each sweep and its parameters in a CSV file.
