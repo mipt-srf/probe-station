@@ -22,7 +22,6 @@ See :doc:`Installation <getting-started/installation>` page for instructions on 
 
    getting-started/installation
    getting-started/usage
-   getting-started/demos
 
 .. toctree::
    :maxdepth: 1
@@ -46,6 +45,8 @@ See :doc:`Installation <getting-started/installation>` page for instructions on 
    learning-package/b1500-class
    explanation/connection
    explanation/b1500-specifics
+   learning-package/why-not-raw-flex
+   learning-package/command-interception
 
 .. toctree::
    :maxdepth: 1

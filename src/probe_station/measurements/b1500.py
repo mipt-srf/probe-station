@@ -258,7 +258,7 @@ class B1500(AgilentB1500):
     def iter_output(self, total_steps: int, values_per_step: int):
         """Read sweep output step-by-step (B1500 guide section 1-19).
 
-        Yields tuples of `values_per_step` floats, one tuple per sweep step.
+        Yields tuples of ``values_per_step`` floats, one tuple per sweep step.
         Call after send_trigger() has been issued.
 
         Uses read_bytes instead of read() to avoid waiting for end-of-message (EOM),

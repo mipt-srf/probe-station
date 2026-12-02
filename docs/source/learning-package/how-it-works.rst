@@ -4,12 +4,12 @@ Software
 .. Про remote usb
 
 Details
-=======
+-------
 
 To send a command for specific unit, you need to specify the slot number. E.g. to enable the output of
 
 WGFMU specifics
----------------
+^^^^^^^^^^^^^^^
 
 Contrary to all other units,
 
@@ -20,4 +20,4 @@ Under the hood, it also sends FLEX commands, but the formatting is a bit differe
     By default (e.g. after B1500 reset), the SMU/PGU output is disabled. Always remember to enable SMU output after the end of your measurements, so that people who don't know how to work with that, still can use SMUs without changing cables.
 
 Switching between units
------------------------
+^^^^^^^^^^^^^^^^^^^^^^^

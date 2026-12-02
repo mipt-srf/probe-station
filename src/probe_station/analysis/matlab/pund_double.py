@@ -1,6 +1,6 @@
 """Internal module containing the `PUND_double` class for handling PUND data.
 
-The class is designed to be used with the `Dataset` class from the `dataset` module to parse,
+The class is designed to be used with the :class:`~probe_station.analysis.matlab.dataset.Dataset` class from the ``dataset`` module to parse,
 analyze, and visualize data from PUND Double experiments.
 """
 

@@ -17,7 +17,7 @@ For scripts based on this package, you can use :func:`~probe_station.logging_set
 
 It saves all commands sent to the instrument into a ``logs`` folder. When a measurement is queued with *store measurement* enabled, such a folder is created inside the folder with measurement results, so that the log stays next to the data it describes. It's already used in all of existing :ref:`runners <learning-package/structure:Measurement scripts>`.
 
-Under the hood, it sets ``DEBUG`` level logging for the :mod:`pyvisa` logger, so that all commands sent to the instrument are logged.
+Under the hood, it sets ``DEBUG`` level logging for the ``pyvisa`` logger, so that all commands sent to the instrument are logged.
 
 .. code-block:: python
 

@@ -109,7 +109,7 @@ Collections are also the form to use when the channel number is a variable rathe
 Measurement functionality
 -------------------------
 
-To see supported functionality of each unit, check documentation of corresponding class: :class:`~pymeasure.instruments.agilent.agilentB1500.AgilentB1500`, :class:`~pymeasure.instruments.agilent.agilentB1500.SMU`, :class:`~pymeasure.instruments.agilent.agilentB1500.CMU`, :class:`~pymeasure.instruments.agilent.agilentB1500.SPGU`, :class:`~keysight_b1530a.wgfmu.WGFMU`, :class:`~probe_station.measurements.rsu.RSU`.
+To see supported functionality of each unit, check documentation of corresponding class: :class:`~pymeasure.instruments.agilent.agilentB1500.AgilentB1500`, :class:`~pymeasure.instruments.agilent.agilentB1500.SMU`, :class:`~pymeasure.instruments.agilent.agilentB1500.CMU`, :class:`~pymeasure.instruments.agilent.agilentB1500.SPGU`, `WGFMU <https://github.com/ilev-sergey/keysight-b1530a/blob/master/src/keysight_b1530a/wgfmu.py>`__, :class:`~probe_station.measurements.rsu.RSU`.
 
 .. TODO: add short summary with most used methods for each unit
 

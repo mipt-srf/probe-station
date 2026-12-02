@@ -19,7 +19,6 @@ Since most of the measurements in the package are modular you can easily constru
 Running measurements in Python (single procedure)
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-It's not possible to manually call methods of procedures that you implement when :ref:`building GUI <usage:Writing GUI for your scripts>`. Instead, you should either call methods of raw script or use :func:`~probe_station.experiments.common.run` that might induce a small delay between measurements
+It's not possible to manually call methods of procedures that you implement when :ref:`building GUI <learning-package/advanced-usage:Writing GUI for your scripts>`. Instead, you should either call methods of raw script or use :func:`~probe_station.experiments.common.run` that might induce a small delay between measurements
 
 .. caution:: Despite that this functionality is powerful, you should always think whether it's really worth to use that for your specific case. Sometimes, building some specific thing using framework can be more awkward than implementing it from scratch. If you think this is your case, consider to drop down a level and implement it as a measurement or even as a simple script based on :class:`~probe_station.measurements.b1500.B1500` class.
-

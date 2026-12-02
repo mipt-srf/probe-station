@@ -27,6 +27,7 @@ extensions = [
     "sphinx_codeautolink",  # add intersphinx links in code blocks
     "sphinx.ext.autosectionlabel",  # add automatic labels for sections to use in :ref:
     "jupyter_sphinx",  # add executed inline code cells
+    "api_docs",  # local extension: API markup and public type references
     "filetree",  # local extension: source tree rendered from the filesystem
     # "nbsphinx",
 ]
@@ -40,10 +41,9 @@ intersphinx_mapping = {
     "numpy": ("https://numpy.org/doc/stable/", None),
     "scipy": ("https://docs.scipy.org/doc/scipy/", None),
     "matplotlib": ("https://matplotlib.org/stable/", None),
-    "pandas": ("http://pandas.pydata.org/pandas-docs/stable/", None),
+    "pandas": ("https://pandas.pydata.org/docs/", None),
     "pymeasure": ("https://pymeasure.readthedocs.io/en/latest/", None),
     "pyvisa": ("https://pyvisa.readthedocs.io/en/stable/", None),
-    "keysight_b1530a": ("https://keysight-b1530a.readthedocs.io/en/latest/", None),
 }
 
 copybutton_exclude = ".linenos, .gp"  # to exclude prompts ($, >>>, etc.) from copied code

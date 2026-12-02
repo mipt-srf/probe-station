@@ -13,6 +13,8 @@ B1500
    :members:
    :show-inheritance:
 
+.. autoclass:: probe_station.measurements.rsu.RSUOutputMode
+
 .. autofunction:: probe_station.measurements.b1500_helpers.connect_instrument
 
 .. autofunction:: probe_station.measurements.launcher.main
@@ -20,6 +22,8 @@ B1500
 .. autofunction:: probe_station.logging_setup.setup_file_logging
 
 .. autoclass:: probe_station.measurements.pymeasure_base.BaseProcedure
+
+.. autoclass:: probe_station.measurements.workers.EndTimeWorker
 
 .. autoclass:: probe_station.analysis.dataset.Dataset
 

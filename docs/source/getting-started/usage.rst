@@ -43,7 +43,7 @@ You can use :class:`~probe_station.measurements.b1500.B1500` class to communicat
     :doc:`../learning-package/structure`
         if you want to understand how the B1500 class is structured
 
-    :class:`~pymeasure.instruments.agilent.agilentB1500.AgilentB1500`, :class:`~keysight_b1530a.wgfmu.WGFMU` class documentation
+    :class:`~pymeasure.instruments.agilent.agilentB1500.AgilentB1500`, `WGFMU <https://github.com/ilev-sergey/keysight-b1530a/blob/master/src/keysight_b1530a/wgfmu.py>`__ class documentation
         if you want to understand what methods of B1500 class are available to use in your scripts.
 
 
@@ -102,6 +102,16 @@ Data access
 -----------
 
 You can use convenient properties to quickly retrieve the data from datafiles as :class:`pandas.DataFrame`.
+
+.. jupyter-execute::
+    :hide-code:
+
+    import logging
+
+    # This example reads recorded data without loading the vendor driver.
+    logging.getLogger("keysight_b1530a._ffi").addFilter(
+        lambda record: not record.getMessage().startswith("WGFMU library unavailable:")
+    )
 
 .. jupyter-execute::
 

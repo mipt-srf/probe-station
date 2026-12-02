@@ -13,7 +13,7 @@ IDS_COLUMN = "Source Current"
 class FetIdsVds(BaseHandler):
     """Handler for a single Ids(Vds) output-characteristic sweep.
 
-    Wraps the result of one :class:`SmuFetIdsVdsProcedure` run, i.e. a drain
+    Wraps the result of one ``SmuFetIdsVdsProcedure`` run, i.e. a drain
     current sweep versus drain-source voltage recorded at a fixed gate voltage.
     """
 
