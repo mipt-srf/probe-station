@@ -20,7 +20,7 @@ Requirements
 
 .. note::
 
-    The package is not published on PyPI, so it's installed from the repository. The Git URL in the install commands points to the repository's default branch. To pin a particular state, append a reference to it, e.g. ``...probe-station.git@v0.1.0``.
+    The package is distributed through `GitHub Releases <https://github.com/mipt-srf/probe-station/releases>`__. On Read the Docs, the stable installation commands use the release tag for that version. The latest documentation uses the development branch once it has commits beyond the release tag.
 
 Measurements and GUI
 ====================
@@ -33,19 +33,19 @@ To run the measurements, the ``measurements`` extra is needed on top of the base
 
         The simplest option for the PC at the probe station: an empty folder with an environment that contains nothing but the package.
 
-        .. code-block:: console
+        .. parsed-literal::
 
             uv venv --python 3.12
-            uv pip install --no-sources "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
+            uv pip install --no-sources "probe-station[measurements] @ |install-url|"
             uv run --no-project probe-station
 
     .. tab-item:: Repository clone
 
         Useful when you also want the examples, the tests and the sources at hand, but don't plan to change the dependencies.
 
-        .. code-block:: console
+        .. parsed-literal::
 
-            git clone https://github.com/mipt-srf/probe-station
+            |clone-command|
             cd probe-station
             uv sync --no-sources --extra measurements
             uv run --no-sync probe-station
@@ -54,9 +54,9 @@ To run the measurements, the ``measurements`` extra is needed on top of the base
 
         When the measurements are run from a project you already have, e.g. the one where the results are processed afterwards.
 
-        .. code-block:: console
+        .. parsed-literal::
 
-            uv add "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
+            uv add "probe-station[measurements] @ |install-url|"
             uv run probe-station
 
 .. note::
@@ -70,16 +70,16 @@ Data processing
 
 Add the package with the ``measurements`` extra to the project where you analyze the results:
 
-.. code-block:: console
+.. parsed-literal::
 
-    uv add "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
+    uv add "probe-station[measurements] @ |install-url|"
 
 If you don't have a ``uv`` project and just want the package in an environment, install it directly:
 
-.. code-block:: console
+.. parsed-literal::
 
     uv venv --python 3.12
-    uv pip install "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
+    uv pip install "probe-station[measurements] @ |install-url|"
 
 This is enough for everything described in :ref:`Data processing <getting-started/usage:data processing>` section - reading the datafiles, plotting them and extracting characteristics. You can do this without a connected instrument.
 

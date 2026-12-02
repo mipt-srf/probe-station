@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 logger.addHandler(logging.NullHandler())
 
 REPOSITORY_URL = "https://github.com/mipt-srf/probe-station"
-DOCUMENTATION_URL = "https://probe-station.readthedocs.io"
+DOCUMENTATION_URL = "https://probe-station.readthedocs.io/en/stable/"
 
 # Monochrome SVG marks, tinted at load time: brand marks from Simple Icons
 # (CC0) and the button glyphs, drawn as SVG rather than emoji because

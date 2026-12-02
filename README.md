@@ -1,6 +1,6 @@
 # Probe Station
 
-[![Documentation](https://readthedocs.org/projects/probe-station/badge/?version=latest)](https://probe-station.readthedocs.io)
+[![Documentation](https://readthedocs.org/projects/probe-station/badge/?version=stable)](https://probe-station.readthedocs.io/en/stable/)
 [![CI](https://github.com/mipt-srf/probe-station/actions/workflows/ci.yaml/badge.svg)](https://github.com/mipt-srf/probe-station/actions/workflows/ci.yaml)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/downloads/)
 
@@ -8,19 +8,19 @@ Python package for running measurements on a **Keysight B1500** semiconductor pa
 analyzer and processing their results. Developed at the Shared Research Facilities (SRF)
 Center of the Moscow Institute of Physics and Technology (MIPT).
 
-The package replaces hand-written [FLEX](https://probe-station.readthedocs.io/en/latest/explanation/b1500-specifics.html)
+The package replaces hand-written [FLEX](https://probe-station.readthedocs.io/en/stable/explanation/b1500-specifics.html)
 command strings sent over VISA with a Python interface, ships ready-to-run GUIs for
 the common measurements, and provides handlers that turn the resulting datafiles into
 `pandas` frames, plots and extracted characteristics.
 
-📖 **[Full documentation](https://probe-station.readthedocs.io)**
+📖 **[Full documentation](https://probe-station.readthedocs.io/en/stable/)**
 
 ## What you can do with it
 
 - **Run measurements from a GUI** — IV, CV, cycling and FET characteristics, each with its
   own parameter window, live plot and CSV output.
 - **Write measurement scripts** — drive SMU, CMU, SPGU and WGFMU units through the
-  [`B1500`](https://probe-station.readthedocs.io/en/latest/learning-package/b1500-class.html)
+  [`B1500`](https://probe-station.readthedocs.io/en/stable/learning-package/b1500-class.html)
   class instead of raw FLEX commands.
 - **Process the data** — load result files, plot them and extract characteristics
   (coercive voltage and dielectric constant from CV, polarization from IV) with
@@ -32,7 +32,7 @@ connected instrument. Measurements require Windows, Keysight IO Libraries Suite 
 
 ## Installation
 
-The package is not on PyPI, so it is installed from this repository. The commands below use
+Install the current stable release from GitHub. The commands below pin `v1.0.0` and use
 [uv](https://docs.astral.sh/uv/getting-started/installation/), which creates the environment
 and fetches Python 3.12 on its own.
 
@@ -40,18 +40,18 @@ and fetches Python 3.12 on its own.
 
 ```bash
 uv venv --python 3.12
-uv pip install --no-sources "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
+uv pip install --no-sources "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git@v1.0.0"
 uv run --no-project probe-station
 ```
 
 **Data processing** (in the project where you analyze the results):
 
 ```bash
-uv add "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git"
+uv add "probe-station[measurements] @ git+https://github.com/mipt-srf/probe-station.git@v1.0.0"
 ```
 
 Other scenarios — a clone of the repository or an existing project — are covered on the
-[Installation](https://probe-station.readthedocs.io/en/latest/getting-started/installation.html)
+[Installation](https://probe-station.readthedocs.io/en/stable/getting-started/installation.html)
 page.
 
 ## Quick start
@@ -83,7 +83,7 @@ ds.plot()                           # procedure-specific plot
 ds.handler.get_coercive_voltage()   # handler methods depend on the procedure
 ```
 
-See the [Usage](https://probe-station.readthedocs.io/en/latest/getting-started/usage.html)
+See the [Usage](https://probe-station.readthedocs.io/en/stable/getting-started/usage.html)
 page for the walkthrough of all three modes.
 
 ## Available measurements
@@ -111,12 +111,12 @@ Keithley 2450 is installed as the `keithley` command, and `reader` opens measure
 
 | Page | What it covers |
 | --- | --- |
-| [Installation](https://probe-station.readthedocs.io/en/latest/getting-started/installation.html) | every install scenario and how to verify it |
-| [Usage](https://probe-station.readthedocs.io/en/latest/getting-started/usage.html) | scripts, GUI and data processing |
-| [Writing your first script](https://probe-station.readthedocs.io/en/latest/tutorial/writing-your-first-script.html) | a measurement script explained line by line |
-| [Structure](https://probe-station.readthedocs.io/en/latest/learning-package/structure.html) | how the package is organized |
-| [Connection](https://probe-station.readthedocs.io/en/latest/explanation/connection.html) | VISA, the USB interface and instrument addresses |
-| [API reference](https://probe-station.readthedocs.io/en/latest/api.html) | generated reference for all modules |
+| [Installation](https://probe-station.readthedocs.io/en/stable/getting-started/installation.html) | every install scenario and how to verify it |
+| [Usage](https://probe-station.readthedocs.io/en/stable/getting-started/usage.html) | scripts, GUI and data processing |
+| [Writing your first script](https://probe-station.readthedocs.io/en/stable/tutorial/writing-your-first-script.html) | a measurement script explained line by line |
+| [Structure](https://probe-station.readthedocs.io/en/stable/learning-package/structure.html) | how the package is organized |
+| [Connection](https://probe-station.readthedocs.io/en/stable/explanation/connection.html) | VISA, the USB interface and instrument addresses |
+| [API reference](https://probe-station.readthedocs.io/en/stable/api.html) | generated reference for all modules |
 
 ## Development
 

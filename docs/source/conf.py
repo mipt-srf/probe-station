@@ -1,7 +1,10 @@
 import datetime
+import os
 import pathlib
 import sys
 from importlib.metadata import version as _version
+
+from packaging.version import Version
 
 _root = pathlib.Path(__file__).parents[2]
 sys.path.insert(0, (_root / "src").resolve().as_posix())
@@ -11,8 +14,22 @@ project = "Probe Station"
 author = "Sergey Ilyev"
 copyright = f"{datetime.datetime.now().year}, {author}"
 release = _version("probe-station")
+_package_version = Version(release)
+_release_tag = None if _package_version.is_devrelease else f"v{_package_version.public}"
+_docs_version = _package_version.public if _release_tag else "development"
+html_title = f"{project} {_docs_version}"
+
+_repository_url = "https://github.com/mipt-srf/probe-station"
+_install_url = f"git+{_repository_url}.git"
+_clone_command = "git clone"
+if _release_tag:
+    _install_url += f"@{_release_tag}"
+    _clone_command += f" --branch {_release_tag}"
+
 rst_prolog = f"""
 .. |name| replace:: {project}
+.. |install-url| replace:: {_install_url}
+.. |clone-command| replace:: {_clone_command} {_repository_url}
 """
 
 extensions = [
@@ -33,8 +50,8 @@ extensions = [
 ]
 
 filetree_root = str(_root)
-filetree_base_url = "https://github.com/mipt-srf/probe-station"
-filetree_ref = "master"
+filetree_base_url = _repository_url
+filetree_ref = os.environ.get("READTHEDOCS_GIT_COMMIT_HASH", _release_tag or "master")
 
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3", None),

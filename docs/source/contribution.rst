@@ -162,3 +162,12 @@ Submitting changes
       uv run --no-sync python -m pytest --ignore=tests/e2e
 
 * Hardware tests are not run in CI, so run them at the probe station yourself if the change touches the measurement code.
+
+Publishing a release
+====================
+
+Probe Station uses Git tags as its package version. A clean checkout tagged ``vX.Y.Z`` builds package version ``X.Y.Z``. Commits beyond that tag build development versions.
+
+#. Update the installation commands in the README to pin the new release tag and merge the changes into ``master``.
+#. Confirm that CI passes, then tag the release commit and publish a GitHub release with the changes since the previous tag.
+#. Confirm that Read the Docs has built the new tag on ``stable`` and that ``latest`` tracks ``master``.
